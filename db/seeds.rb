@@ -25,4 +25,4 @@ categories.each do |cat|
   end
 end
 
-Admin.create!(email: "admin@motohabana.site", password: "123456", password_confirmation: "123456")
+Admin.create!(email: "ernestopiz866@gmail.com", password: "Ernesto2001*", password_confirmation: "Ernesto2001*")
