@@ -1,0 +1,22 @@
+<h1 class="text-3xl font-bold mb-6">Panel de Administración</h1>
+
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+  <div class="bg-white rounded-2xl shadow p-6">
+    <h2 class="text-xl font-semibold">Total de Productos</h2>
+    <p class="text-3xl font-bold text-red-600"><%= @total_products %></p>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow p-6">
+    <h2 class="text-xl font-semibold">Categorías</h2>
+    <p class="text-3xl font-bold text-blue-600"><%= @total_categories %></p>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow p-6">
+    <h2 class="text-xl font-semibold">Productos Recientes</h2>
+    <ul class="mt-2 text-gray-700">
+      <% @recent_products.each do |p| %>
+        <li><%= p.name %> (<%= p.category.name %>)</li>
+      <% end %>
+    </ul>
+  </div>
+</div>

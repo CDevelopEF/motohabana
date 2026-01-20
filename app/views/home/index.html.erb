@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MotoHabana</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+  <!-- Flash messages -->
+  <div class="max-w-7xl mx-auto px-4 mt-4 space-y-2">
+    <% if flash[:notice] %>
+      <div class="bg-green-50 border border-green-200 text-green-800 px-4 py-2 rounded-lg shadow transition duration-300">
+        <%= flash[:notice] %>
+      </div>
+    <% end %>
+
+    <% if flash[:alert] %>
+      <div class="bg-red-50 border border-red-200 text-red-800 px-4 py-2 rounded-lg shadow transition duration-300">
+        <%= flash[:alert] %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-16 flex flex-col items-center text-center">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 mb-4">
+        MotoHabana
+      </h1>
+      <p class="text-gray-600 text-lg md:text-xl mb-6 max-w-2xl">
+        Tu Marketplace de productos para motos en Cuba. Encuentra repuestos, accesorios y más de manera fácil y rápida.
+      </p>
+
+      <form action="<%= search_path %>" method="get" class="w-full max-w-md flex shadow-sm">
+        <input
+          type="text"
+          name="q"
+          placeholder="Buscar piezas, motos, cascos..."
+          class="flex-1 px-4 py-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 text-gray-700"
+          value="<%= params[:q] %>"
+        />
+        <button
+          type="submit"
+          class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-r-lg font-semibold transition-colors"
+        >
+          Buscar
+        </button>
+      </form>
+
+    </div>
+  </section>
+
+<!-- Categorías -->
+<section class="max-w-7xl mx-auto px-6 py-12">
+  <h2 class="text-2xl font-bold text-gray-700 mb-6">Explora por Categorías</h2>
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+    <% @categories.each do |cat| %>
+      <%= link_to search_path(category_id: cat.id), data: { turbo_frame: "products" }, class: "bg-white rounded-2xl shadow-md hover:shadow-lg transition flex flex-col items-center p-4 text-center" do %>
+        <div class="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center mb-2">
+          🏍️
+        </div>
+        <span class="text-lg font-semibold text-gray-800"><%= cat.name %></span>
+      <% end %>
+    <% end %>
+  </div>
+</section>
+
+
+
+  <!-- Productos recientes -->
+<turbo-frame id="products">
+  <section class="max-w-7xl mx-auto px-6 py-12">
+    <h2 class="text-3xl font-bold mb-10 text-gray-800 text-center">Productos recientes</h2>
+
+    <% if @products.present? %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <% @products.each do |p| %>
+          <%= render partial: "product_card", locals: { product: p } %>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-gray-500 text-center mt-8">
+        No se encontraron productos.
+      </p>
+    <% end %>
+  </section>
+</turbo-frame>
+
+</body>
+</html>

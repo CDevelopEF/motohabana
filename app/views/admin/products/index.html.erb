@@ -1,0 +1,33 @@
+<h1 class="text-3xl font-bold mb-6">Productos</h1>
+
+<%= link_to "Nuevo Producto", new_admin_product_path, class: "bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 mb-4 inline-block" %>
+<%= form_with url: admin_products_path, method: :get, local: true, class: "mb-4 flex gap-2" do |f| %>
+  <%= f.text_field :q, placeholder: "Buscar producto o categoría...", class: "flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring focus:ring-blue-300", value: params[:q] %>
+  <%= f.submit "Buscar", class: "bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600" %>
+<% end %>
+
+<table class="min-w-full bg-white shadow rounded-lg">
+  <thead class="bg-gray-100">
+    <tr>
+      <th class="px-4 py-2">Nombre</th>
+      <th class="px-4 py-2">Categoría</th>
+      <th class="px-4 py-2">Precio</th>
+      <th class="px-4 py-2">Contacto</th>
+      <th class="px-4 py-2">Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @products.each do |p| %>
+      <tr class="border-b">
+        <td class="px-4 py-2"><%= p.name %></td>
+        <td class="px-4 py-2"><%= p.category.name %></td>
+        <td class="px-4 py-2 text-red-600 font-bold">$<%= p.price %></td>
+        <td class="px-4 py-2"><%= p.contact %></td>
+        <td class="px-4 py-2 flex gap-2">
+          <%= link_to "Editar", edit_admin_product_path(p), class: "bg-yellow-400 text-white px-2 py-1 rounded hover:bg-yellow-500" %>
+          <%= link_to "Eliminar", admin_product_path(p), method: :delete, data: { confirm: "¿Estás seguro?" }, class: "bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

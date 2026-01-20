@@ -1,0 +1,48 @@
+<div class="bg-white rounded-3xl shadow-md hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
+  <!-- Imagen -->
+  <div class="relative h-48 w-full overflow-hidden rounded-t-3xl">
+    <% if product.image.attached? %>
+      <%= image_tag url_for(product.image), class: "object-cover w-full h-full transition-transform duration-300 group-hover:scale-105" %>
+    <% else %>
+      <div class="flex items-center justify-center h-full bg-gray-100">
+        <span class="text-gray-400 font-medium">Sin imagen</span>
+      </div>
+    <% end %>
+
+    <% if admin_logged_in? %>
+      <div class="absolute top-2 right-2 flex space-x-2 z-50">
+        <%= link_to "✏️", edit_admin_product_path(product), class: "bg-yellow-400 hover:bg-yellow-500 text-white px-2 py-1 rounded-lg text-xs transition" %>
+        <%= link_to "🗑️", admin_product_path(product), 
+              data: { turbo_method: :delete, turbo_confirm: "¿Estás seguro?" },
+              class: "bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded-lg text-xs transition" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Información -->
+  <div class="p-4 flex flex-col justify-between flex-1">
+  <div>
+    <h3 class="font-semibold text-lg text-gray-800 mb-1 line-clamp-1"><%= product.name %></h3>
+    <p class="text-gray-600 text-sm line-clamp-3"><%= product.description %></p>
+  </div>
+
+  <div class="mt-4 flex items-center justify-between">
+    <% if @selected_currency == "USD" %>
+      <span class="text-red-600 font-bold text-lg">
+        <%= number_to_currency(product.price, unit: "$", precision: 2) %>
+      </span>
+    <% else %>
+      <% cup_price = @exchange_rate&.usd_to_cup ? (product.price * @exchange_rate.usd_to_cup).round(2) : product.price %>
+      <span class="text-red-600 font-bold text-lg">
+        <%= number_to_currency(cup_price, unit: "CUP ", precision: 2, delimiter: ".") %>
+      </span>
+    <% end %>
+
+
+    <a href="https://wa.me/<%= product.contact %>" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-lg text-sm transition">
+      WhatsApp
+    </a>
+  </div>
+</div>
+
+</div>

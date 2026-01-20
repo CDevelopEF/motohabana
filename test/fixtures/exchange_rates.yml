@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  usd_to_cup: 9.99
+  date: 2026-01-20
+
+two:
+  usd_to_cup: 9.99
+  date: 2026-01-20

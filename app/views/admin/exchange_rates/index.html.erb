@@ -1,0 +1,9 @@
+<h1 class="text-2xl font-bold mb-4">Tasa de cambio del día</h1>
+
+<%= form_with(model: @exchange_rate, url: admin_exchange_rates_path, method: :post, local: true) do |f| %>
+  <div class="mb-4">
+    <%= f.label :usd_to_cup, "Tasa USD → CUP", class: "block text-gray-700 font-semibold mb-2" %>
+    <%= f.number_field :usd_to_cup, step: 0.01, class: "w-32 px-3 py-2 border rounded-lg" %>
+  </div>
+  <%= f.submit "Guardar", class: "bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold transition" %>
+<% end %>

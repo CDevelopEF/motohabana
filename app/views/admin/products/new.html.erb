@@ -1,0 +1,35 @@
+<h1 class="text-2xl font-bold mb-6">Agregar Producto</h1>
+
+<%= form_with model: @product, url: admin_products_path, local: true do |f| %>
+  <div class="mb-4">
+    <%= f.label :name, "Nombre", class: "block font-semibold mb-1" %>
+    <%= f.text_field :name, class: "w-full p-2 border rounded" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :price, "Precio USD", class: "block font-semibold mb-1" %>
+    <%= f.number_field :price, step: 0.01, class: "w-full p-2 border rounded" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :category_id, "Categoría", class: "block font-semibold mb-1" %>
+    <%= f.collection_select :category_id, @categories, :id, :name, { prompt: "Selecciona una categoría" }, class: "w-full p-2 border rounded" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :contact, "Contacto (WhatsApp)", class: "block font-semibold mb-1" %>
+    <%= f.text_field :contact, class: "w-full p-2 border rounded" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :description, "Descripción", class: "block font-semibold mb-1" %>
+    <%= f.text_area :description, class: "w-full p-2 border rounded" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :image, "Imagen", class: "block font-semibold mb-1" %>
+    <%= f.file_field :image, class: "w-full p-2 border rounded" %>
+  </div>
+
+  <%= f.submit "Guardar", class: "bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded font-semibold" %>
+<% end %>

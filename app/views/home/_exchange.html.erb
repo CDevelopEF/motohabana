@@ -1,0 +1,7 @@
+<form action="<%= root_path %>" method="get" class="flex items-center space-x-2">
+  <label for="currency" class="font-semibold text-gray-700">Moneda:</label>
+  <select name="currency" id="currency" class="border rounded px-3 py-2" onchange="this.form.submit()">
+    <option value="CUP" <%= "selected" if params[:currency] == "CUP" %>>CUP</option>
+    <option value="USD" <%= "selected" if params[:currency] == "USD" %>>USD</option>
+  </select>
+</form>
